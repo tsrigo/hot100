@@ -1,0 +1,20 @@
+{
+  "name": "algostep-hot100",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node tests/check.mjs",
+    "films": "node scripts/studio/render-film.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "npm run check && npm run build && node tests/site.mjs",
+    "test:visuals": "node tests/visuals.mjs",
+    "test:media": "node tests/media.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.90.0",
+    "playwright-core": "^1.66.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.work/
+.DS_Store
+*.partial.mp4
+__pycache__/
+videos/*.mp4
+AlgoStep-Hot100.zip
+index.html.new
