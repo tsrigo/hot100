@@ -24,11 +24,11 @@ description: 构建离线/GitHub Pages 单文件交互式题库或课程复习�
 
 ## 二、端到端六步构建流程
 
-### Step 1：双层课程数据建模（标准精讲层 + 个人档案层）
+### Step 1：双层课程数据建模与力扣真实做题记录提取
 将静态数据拆为两层并由加载器按 `id` 合并，避免多人/多 Agent 并行深化时互相覆盖：
 - **标准精讲层（`lessons/b01..bNN.mjs`）**：题意、非退化输入输出、最优参考代码 `code`、5–8 步可视化状态 `steps`（每步含 `title`、`text`、`line` 行号区间、`views` 结构视图）、思维演进 `deep.evolution`、不变量证明、多解法对比与必测边界。
 - **个人档案与导演脚本层（`lessons/p01..pNN.mjs`）**：
-  - 若有历史做题平台记录，用浏览器已登录态控制台脚本分页拉取提交列表与源码（遵守合理请求间隔，不硬编码 Cookie），提炼原版 AC 代码、真实 WA/TLE/RE 报错用例与逐行修复对比；零失败题只如实记录通过统计，**绝不编造虚假错题**。
+  - **两阶段浏览器控制台提取力扣历史记录**（避开已封禁 403 的旧 REST 接口与 `submissionDetail` 约 60 次/窗口的「HTTP 200 静默返回 `null`」限流）：第一阶段用 GraphQL `submissionList` 20 秒扫完题单全量提交统计并按代表性规则（最新/跨语言 AC + 各错误类型代表作）筛出高价值 ID；第二阶段以 `1.15s`/次温和限速、`null` 感知阶梯退避与 `localStorage` 断点续传拉取 `submissionDetail` 完整源码与报错用例，零 Cookie 外泄。完整 GraphQL 查询、限流退避代码与真实性提炼铁律见 [references/leetcode-history-extraction.md](./references/leetcode-history-extraction.md)。
   - 每题独立维护结构化 `filmScript`（`act1`、`act2`、`act3Intro`、`act4`、`act5`）。
 
 ### Step 2：单张连续白板与 12 类防越界手绘原语

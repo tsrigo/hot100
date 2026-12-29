@@ -27,7 +27,7 @@
 
 - **17 个专题，共 100 题**（20 简单 / 68 中等 / 12 困难），模块化拆分在 `lessons/b01.mjs`–`b10.mjs`（算法深度层与 578 步图示）与 `lessons/p01.mjs`–`p10.mjs`（基于力扣中国真实 649 条提交提炼的 106 份原版 AC 源码、124 条踩坑逐行复盘、31 题一次通过复盘与 100 份 Z-Flow 五幕导演脚本）。
 - **平板手绘短片引擎**（`scripts/studio/`）：借鉴 [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) 的白板/平板手绘工艺，内置 12 类声明式防越界视觉原语，整片画在一张连续的 2700 × 1600 暖米色纹理白板纸上，30 fps 连续 Z 字镜头推拉平移、Apple Pencil 跟笔绘制、错位水彩填色、便利贴代码同步高亮、结尾全景拉远加核心公式红圈。
-- **配套开源 Agent Skill**（[`skills/hand-drawn-course-studio/`](./skills/hand-drawn-course-studio/SKILL.md)）：完整提炼了这套交互式题库网站与 30fps 手绘讲解视频的制作方法论（Z-Flow 五幕认知结构、12 类防越界原语、神经语音防误读与句子级缓存、1 秒画布几何门禁 + 错码变异实跑审计、Pages + Releases 混合部署），可直接复制到 `~/.agents/skills/` 或 `~/.claude/skills/` 复用于任意课程或题单。
+- **配套开源 Agent Skill**（[`skills/hand-drawn-course-studio/`](./skills/hand-drawn-course-studio/SKILL.md)）：完整提炼了这套交互式题库网站与 30fps 手绘讲解视频的制作方法论（力扣个人提交历史两阶段防限流提取、Z-Flow 五幕认知结构、12 类防越界原语、神经语音防误读与句子级缓存、1 秒画布几何门禁 + 错码变异实跑审计、Pages + Releases 混合部署），可直接复制到 `~/.agents/skills/` 或 `~/.claude/skills/` 复用于任意课程或题单。
 - 图标使用 [Lucide](https://lucide.dev/)，许可文本已嵌入首页。
 
 ## 维护与验证
